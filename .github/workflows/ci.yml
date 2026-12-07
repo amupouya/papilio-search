@@ -62,7 +62,7 @@ jobs:
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: distributions
-          path: dist/
+          path: ${{ runner.temp }}/dist
       - name: Verify the installed wheel outside the checkout
         working-directory: ${{ runner.temp }}
         run: |
@@ -93,7 +93,7 @@ jobs:
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: distributions
-          path: dist/
+          path: ${{ runner.temp }}/dist
       - name: Test the wheel against a disposable Elasticsearch node
         working-directory: ${{ runner.temp }}
         run: |
