@@ -29,7 +29,7 @@ jobs:
       - name: Check style and types
         run: |
           python -m pip install --upgrade 'pip>=25.1'
-          python -m pip install --group dev '.[elasticsearch-dishka]'
+          python -m pip install --group dev '.[elasticsearch-dishka,typesense-dishka]'
           python -m ruff check .
           python -m ruff format --check .
           python -m pyright --pythonpath "$(command -v python)"
@@ -77,6 +77,14 @@ jobs:
           python -m pip install "${wheels[0]}[elasticsearch-dishka,elasticsearch-discovery]"
           python -m pip check
           python -I -m pytest --import-mode=importlib "$GITHUB_WORKSPACE/tests/elasticsearch"
+      - name: Verify the optional Typesense integration in isolation
+        working-directory: ${{ runner.temp }}
+        run: |
+          wheels=(dist/*.whl)
+          python -m venv typesense-env
+          typesense-env/bin/python -m pip install "${wheels[0]}[typesense-dishka]" 'pytest>=9,<10'
+          typesense-env/bin/python -m pip check
+          typesense-env/bin/python -I -m pytest --import-mode=importlib "$GITHUB_WORKSPACE/tests/typesense"
 
   elasticsearch:
     name: Live Elasticsearch repositories
@@ -112,3 +120,36 @@ jobs:
             exit 1
           fi
           python -I -m pytest --import-mode=importlib "$GITHUB_WORKSPACE/tests/elasticsearch"
+
+  typesense:
+    name: Live Typesense repositories
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: distributions
+          path: ${{ runner.temp }}/dist
+      - name: Test the wheel against a disposable Typesense node
+        working-directory: ${{ runner.temp }}
+        run: |
+          wheels=(dist/*.whl)
+          python -m pip install "${wheels[0]}[typesense-dishka]" 'pytest>=9,<10'
+          export PAPILIO_TEST_TYPESENSE_API_KEY=papilio-loopback-test-only
+          container=$(docker run --detach --rm --publish 127.0.0.1::8108 --tmpfs /data \
+            typesense/typesense:30.2 --data-dir /data --api-key "$PAPILIO_TEST_TYPESENSE_API_KEY")
+          trap 'docker stop "$container" >/dev/null' EXIT
+          address=$(docker port "$container" 8108/tcp)
+          export PAPILIO_TEST_TYPESENSE_URL="http://$address"
+          if ! timeout 90 bash -c 'until curl --fail --silent --max-time 2 "$PAPILIO_TEST_TYPESENSE_URL/health" >/dev/null; do sleep 2; done'; then
+            docker logs "$container"
+            exit 1
+          fi
+          python -I -m pytest --import-mode=importlib "$GITHUB_WORKSPACE/tests/typesense"

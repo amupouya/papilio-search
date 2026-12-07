@@ -7,7 +7,7 @@ contributor environment from the repository root.
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade 'pip>=25.1'
-python -m pip install --group dev -e '.[elasticsearch-dishka]'
+python -m pip install --group dev -e '.[elasticsearch-dishka,typesense-dishka]'
 python -m ruff check .
 python -m ruff format --check .
 python -m pyright --pythonpath "$(command -v python)"
@@ -29,3 +29,7 @@ wheel on each supported Python version.
 
 Set `PAPILIO_TEST_ELASTICSEARCH_URL` to a disposable Elasticsearch 9.5 server
 to run the live repository test. It creates and removes its own index.
+
+Set `PAPILIO_TEST_TYPESENSE_URL` and `PAPILIO_TEST_TYPESENSE_API_KEY` to run
+the catalog test against a disposable Typesense 30.2 server. It creates
+and removes its own collection.
