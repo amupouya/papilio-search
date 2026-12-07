@@ -1,9 +1,11 @@
 # Papilio Search documentation
 
-Use the [development quickstart](../README.md#development-preview) to
-install Papilio Search from the checkout. The development package supports
-Python 3.11 through 3.14.
+Install Papilio Search from the checkout in a Python 3.11–3.14 environment
+and follow the tutorial for your engine.
 
-Use the [Elasticsearch guide](elasticsearch.md) to define documents and
-run typed repository operations. See the [contributor guide](../CONTRIBUTING.md)
-for test and packaging commands.
+| Engine | Tutorial | Reference |
+| --- | --- | --- |
+| Elasticsearch | [Run your first Elasticsearch query](../README.md#run-your-first-elasticsearch-query) | [Query DSL, bulk operations, PIT, and index migrations](elasticsearch.md) |
+| Typesense | [Build your first Typesense catalog](../README.md#build-your-first-typesense-catalog) | [Collection schemas, imports, and alias rollout](typesense.md) |
+
+See the [contributor guide](../CONTRIBUTING.md) for test and packaging commands.
