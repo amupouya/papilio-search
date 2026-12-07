@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling>=1.32,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "papilio-search"
+version = "0.1.0.dev1"
+description = "Typed search integrations for modular Python applications"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+elasticsearch = ["elasticsearch[async]>=9.5.1,<10", "typing-extensions>=4.12,<5"]
+elasticsearch-dishka = ["papilio-search[elasticsearch]", "dishka>=1.8,<2"]
+
+[dependency-groups]
+test = ["pytest>=9,<10"]
+build = ["build>=1.2,<2", "twine>=6,<8"]
+dev = [
+    { include-group = "test" },
+    { include-group = "build" },
+    "pyright>=1.1.390,<2",
+    "ruff>=0.15,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["papilio_search"]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    ".github/workflows/ci.yml",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.fa.md",
+    "README.md",
+    "assets",
+    "docs",
+    "papilio_search",
+    "pyproject.toml",
+    "tests",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pyright]
+include = ["papilio_search", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
