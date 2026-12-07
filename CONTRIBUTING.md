@@ -52,3 +52,7 @@ gh workflow run ci.yml --ref v0.1.0 -f publish=true
 The workflow extracts the release notes from the source distribution and
 runs the installed-wheel matrix and live checks on both engines. It uploads
 the verified distributions to PyPI and attaches them to the GitHub release.
+
+Papilio Relay announces the GitHub release using the repository's
+`TELEGRAM_BOT_TOKEN` secret and `TELEGRAM_CHANNEL` and
+`PAPILIO_RELAY_PROJECTS` variables.
