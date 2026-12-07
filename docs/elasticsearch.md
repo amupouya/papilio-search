@@ -178,6 +178,42 @@ failures, including when Elasticsearch aborts after processing some items.
 Use the native client for scripted updates with custom behavior and for
 submitting work as an Elasticsearch task.
 
+## Deploy and evolve indices
+
+Run index deployment explicitly with the application's engine. The
+`indices` module uses native settings, mappings, and aliases declared by
+the document. To select documents explicitly, pass their classes directly.
+
+```python
+created = await es.indices.create_missing(engine, Product)
+change = await es.indices.plan(engine, Product)
+if change.status == "additive":
+    await es.indices.apply(engine, change)
+```
+
+`create_missing` reports created and existing targets and detects duplicate
+declarations before the first request. `plan` is read-only and compares
+declared mapping fields with the server. It reports `missing`, `unchanged`,
+`additive`, or `reindex`. Additive field changes can be applied directly.
+Changes to existing mapping options are reported for review or reindexing.
+Other index settings and cluster policies remain accessible through the
+native client.
+
+For automatic selection, install `.[elasticsearch-discovery]`. Pass an
+imported Python package to `es.indices.discover(package, name="documents")`
+to select declarations from its matching modules. `from_module(module)`
+selects declarations defined in one module. Discovery runs during setup or
+deployment.
+
+For a versioned index, create the destination with
+`indices.create(engine, Product, name="products-v2")`. Then call
+`indices.reindex(engine, "products-v1", "products-v2", refresh=True)` and
+check the result. `reindex` only creates destination documents and reports
+existing IDs as conflicts. After coordinating writes and verifying the
+destination, call `indices.switch_alias(engine, "products", "products-v1",
+"products-v2")`. It preserves the alias filter and routing and switches the
+write target with one native alias update.
+
 ## Dishka
 
 Install the optional integration with

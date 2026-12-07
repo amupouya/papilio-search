@@ -23,6 +23,7 @@ classifiers = [
 [project.optional-dependencies]
 elasticsearch = ["elasticsearch[async]>=9.5.1,<10", "typing-extensions>=4.12,<5"]
 elasticsearch-dishka = ["papilio-search[elasticsearch]", "dishka>=1.8,<2"]
+elasticsearch-discovery = ["papilio-search[elasticsearch]", "papilio-tools>=0.1,<1"]
 
 [dependency-groups]
 test = ["pytest>=9,<10"]
@@ -32,6 +33,7 @@ dev = [
     { include-group = "build" },
     "pyright>=1.1.390,<2",
     "ruff>=0.15,<1",
+    "papilio-tools>=0.1,<1",
 ]
 
 [tool.hatch.build.targets.wheel]

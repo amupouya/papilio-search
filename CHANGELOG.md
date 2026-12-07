@@ -15,3 +15,5 @@
   concurrency, and structured Elasticsearch errors.
 - Keep search hits typed through aliases and provide managed PIT traversal,
   counts, and by-query writes.
+- Add optional document discovery and explicit index creation, mapping
+  plans, reindexing, and alias switching.

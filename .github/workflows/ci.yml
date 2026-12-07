@@ -74,7 +74,7 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           wheels=(dist/*.whl)
-          python -m pip install "${wheels[0]}[elasticsearch-dishka]"
+          python -m pip install "${wheels[0]}[elasticsearch-dishka,elasticsearch-discovery]"
           python -m pip check
           python -I -m pytest --import-mode=importlib "$GITHUB_WORKSPACE/tests/elasticsearch"
 
@@ -98,7 +98,7 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           wheels=(dist/*.whl)
-          python -m pip install "${wheels[0]}[elasticsearch-dishka]" 'pytest>=9,<10'
+          python -m pip install "${wheels[0]}[elasticsearch-dishka,elasticsearch-discovery]" 'pytest>=9,<10'
           container=$(docker run --detach --rm --publish 127.0.0.1::9200 \
             -e discovery.type=single-node -e xpack.security.enabled=false \
             -e xpack.ml.enabled=false -e node.store.allow_mmap=false \

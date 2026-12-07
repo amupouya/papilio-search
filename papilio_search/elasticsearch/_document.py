@@ -1,4 +1,6 @@
-from elasticsearch.dsl import AsyncDocument
+from typing import cast
+
+from elasticsearch.dsl import AsyncDocument, AsyncIndex
 
 
 class Document(AsyncDocument):
@@ -11,3 +13,9 @@ class Document(AsyncDocument):
         if not name:
             raise ValueError(f"{cls.__name__} requires an Index.name.")
         return name
+
+    @classmethod
+    def index_definition(cls) -> dict[str, object]:
+        """Return the native settings, mappings, and aliases for this document."""
+        index = cast(AsyncIndex, vars(cls)["_index"])
+        return index.to_dict()

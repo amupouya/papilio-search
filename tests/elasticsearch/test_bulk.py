@@ -34,7 +34,7 @@ def test_bulk_operations_and_errors() -> None:
     async def exercise(url: str) -> None:
         async with es.Engine(url) as engine:
             products = Products(engine)
-            await Product.init(using=engine.native)
+            await es.indices.create_missing(engine, Product)
             try:
                 first = Product(title="first", price=10)
                 second = Product(title="second", price=20)
