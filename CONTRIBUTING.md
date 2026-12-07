@@ -33,3 +33,22 @@ to run the live repository test. It creates and removes its own index.
 Set `PAPILIO_TEST_TYPESENSE_URL` and `PAPILIO_TEST_TYPESENSE_API_KEY` to run
 the catalog test against a disposable Typesense 30.2 server. It creates
 and removes its own collection.
+
+## Publishing
+
+The workflow uses a PyPI Trusted Publisher for `amupouya/papilio-search`
+with workflow `ci.yml` and GitHub environment `pypi`. The first
+publication uses a pending publisher in the maintainer's PyPI account.
+[PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
+
+Update the manifest and changelog for the approved release. Push the release
+commit and verify CI on `main`. Push the matching version tag and dispatch
+the workflow on that tag.
+
+```bash
+gh workflow run ci.yml --ref v0.1.0 -f publish=true
+```
+
+The workflow extracts the release notes from the source distribution and
+runs the installed-wheel matrix and live checks on both engines. It uploads
+the verified distributions to PyPI and attaches them to the GitHub release.
