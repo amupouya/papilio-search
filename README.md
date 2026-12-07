@@ -1,22 +1,22 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.webp">
-    <img src="assets/logo-light.webp" width="540" alt="Papilio Search">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amupouya/papilio-search/main/assets/logo-dark.webp">
+    <img src="https://raw.githubusercontent.com/amupouya/papilio-search/main/assets/logo-light.webp" width="540" alt="Papilio Search">
   </picture>
   <h1>Papilio Search</h1>
   <p>Typed async search for modular Python applications.</p>
   <p>Powered by <a href="https://www.elastic.co/elasticsearch">Elasticsearch</a> and <a href="https://typesense.org/">Typesense</a>, with optional <a href="https://dishka.readthedocs.io/">Dishka</a> integration.</p>
   <p>
-    <a href="CHANGELOG.md#010dev1"><img alt="Development version 0.1.0.dev1" src="https://img.shields.io/badge/version-0.1.0.dev1-3455C3"></a>
-    <a href="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml"><img alt="CI status on main" src="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push"></a>
-    <a href="docs/README.md"><img alt="Python 3.11–3.14" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776AB?logo=python&amp;logoColor=white"></a>
-    <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7C3AED"></a>
+    <a href="https://github.com/amupouya/papilio-search/blob/main/CHANGELOG.md#010"><img alt="Repository version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-3455C3"></a>
+    <a href="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml"><img alt="CI status on main" src="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml/badge.svg?event=push"></a>
+    <a href="https://pypi.org/project/papilio-search/"><img alt="Python 3.11–3.14" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776AB?logo=python&amp;logoColor=white"></a>
+    <a href="https://github.com/amupouya/papilio-search/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7C3AED"></a>
   </p>
   <p>
-    <a href="docs/README.md">Documentation</a> ·
-    <a href="CHANGELOG.md">Changelog</a> ·
-    <a href="CONTRIBUTING.md">Contributing</a> ·
-    <a href="README.fa.md">فارسی</a>
+    <a href="https://github.com/amupouya/papilio-search/blob/main/docs/README.md">Documentation</a> ·
+    <a href="https://github.com/amupouya/papilio-search/blob/main/CHANGELOG.md">Changelog</a> ·
+    <a href="https://github.com/amupouya/papilio-search/releases">Releases</a> ·
+    <a href="https://github.com/amupouya/papilio-search/blob/main/README.fa.md">فارسی</a>
   </p>
 </div>
 
@@ -30,15 +30,14 @@ engine-specific operations.
 | --- | --- |
 | [**Elasticsearch**](#run-your-first-elasticsearch-query) | Combine full-text search, structured filters, aggregations and vector search. Index in batches, traverse a snapshot with PIT and evolve mappings with index aliases. |
 | [**Typesense**](#build-your-first-typesense-catalog) | Build product or catalog search with autocomplete, filters and facets. Define typed collection fields and import documents with per-item results. |
-| **Dishka** | Inject either engine at application scope and register typed repositories in your provider. [Elasticsearch](docs/elasticsearch.md#dishka) · [Typesense](docs/typesense.md#dishka) |
+| **Dishka** | Inject either engine at application scope and register typed repositories in your provider. [Elasticsearch](https://github.com/amupouya/papilio-search/blob/main/docs/elasticsearch.md#dishka) · [Typesense](https://github.com/amupouya/papilio-search/blob/main/docs/typesense.md#dishka) |
 
 ## Run your first Elasticsearch query
 
-Install the Elasticsearch extra from the `papilio-search` checkout in a
-Python 3.11–3.14 environment.
+Install the Elasticsearch extra in a Python 3.11–3.14 environment.
 
 ```bash
-python -m pip install '.[elasticsearch]'
+python -m pip install 'papilio-search[elasticsearch]'
 ```
 
 For a disposable local node, run Elasticsearch 9.5.7 and wait for the health
@@ -105,14 +104,14 @@ $ python es_catalog.py
 کیبورد مکانیکی 100
 ```
 
-[Compose advanced queries, bulk writes and migrations](docs/elasticsearch.md)
+[Compose advanced queries, bulk writes and migrations](https://github.com/amupouya/papilio-search/blob/main/docs/elasticsearch.md)
 
 ## Build your first Typesense catalog
 
-Install the Typesense extra from the checkout.
+Install the Typesense extra.
 
 ```bash
-python -m pip install '.[typesense]'
+python -m pip install 'papilio-search[typesense]'
 ```
 
 Start a disposable Typesense 30.2 server or set `PAPILIO_TYPESENSE_URL`
@@ -178,7 +177,7 @@ $ python typesense_catalog.py
 کیبورد مکانیکی 100
 ```
 
-[Define collections, import documents and switch collection aliases](docs/typesense.md)
+[Define collections, import documents and switch collection aliases](https://github.com/amupouya/papilio-search/blob/main/docs/typesense.md)
 
 Stop the demo containers you started when finished.
 
@@ -191,6 +190,7 @@ docker stop papilio-search-typesense
 
 | Project | Use it for |
 | --- | --- |
+| [Papilio API](https://github.com/amupouya/papilio-api) | Typed HTTP APIs with FastAPI and Litestar. |
 | [Papilio DB](https://github.com/amupouya/papilio-db) | Relational databases, typed repositories and schema migrations. |
 | [Papilio Tasks](https://github.com/amupouya/papilio-tasks) | Background jobs, scheduled work and events. |
 | [Papilio Tools](https://github.com/amupouya/papilio-tools) | Discovery, typed file I/O, settings, caching and locale tools. |
@@ -199,4 +199,6 @@ docker stop papilio-search-typesense
 
 ## License
 
-Papilio Search is distributed under the [MIT license](LICENSE).
+Papilio Search is distributed under the [MIT license](https://github.com/amupouya/papilio-search/blob/main/LICENSE).
+
+[Contributing](https://github.com/amupouya/papilio-search/blob/main/CONTRIBUTING.md)

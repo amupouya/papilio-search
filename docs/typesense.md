@@ -1,6 +1,6 @@
 # Typesense
 
-Install the integration with `python -m pip install '.[typesense]'`.
+Install the integration with `python -m pip install 'papilio-search[typesense]'`.
 The examples use the official async client with Typesense 30.2.
 
 ## Declare a collection

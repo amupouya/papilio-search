@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-search"
-version = "0.1.0.dev1"
+version = "0.1.0"
 description = "Typed search integrations for modular Python applications"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,13 +12,18 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = []
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Typing :: Typed",
 ]
+
+[project.urls]
+Homepage = "https://github.com/amupouya/papilio-search"
+Documentation = "https://github.com/amupouya/papilio-search/blob/main/docs/README.md"
+Changelog = "https://github.com/amupouya/papilio-search/blob/main/CHANGELOG.md"
+Issues = "https://github.com/amupouya/papilio-search/issues"
 
 [project.optional-dependencies]
 elasticsearch = ["elasticsearch[async]>=9.5.1,<10", "typing-extensions>=4.12,<5"]

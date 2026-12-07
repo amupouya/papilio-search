@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.1.0
+
+The first public release of Papilio Search brings async, typed search to modular Python applications.
+
+- Elasticsearch supports typed repositories, native search and aggregations, vector search, streaming bulk writes, point-in-time traversal, and index migrations.
+- Typesense provides typed collection schemas, autocomplete, filters and facets, bulk imports with per-document results, and alias rollout.
+- Both engines have optional Dishka providers. Choose a backend when installing and keep document definitions with the features that use them.
+
+**Elasticsearch**
+
+```bash
+python -m pip install 'papilio-search[elasticsearch]'
+```
+
+**Typesense**
+
+```bash
+python -m pip install 'papilio-search[typesense]'
+```
+
+Requires Python 3.11–3.14. Released under the MIT license by [Pouya](https://github.com/amupouya).
+
 ## 0.1.0.dev1
 
 - Set up the independently installable `papilio-search` distribution and typed
@@ -17,3 +39,5 @@
   counts, and by-query writes.
 - Add optional document discovery and explicit index creation, mapping
   plans, reindexing, and alias switching.
+- Add an independent Typesense integration with an async engine, typed
+  collection schemas, document repositories and imports, and optional Dishka.

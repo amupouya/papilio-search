@@ -1,22 +1,22 @@
 <div align="center" dir="rtl">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.webp">
-    <img src="assets/logo-light.webp" width="540" alt="Papilio Search">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amupouya/papilio-search/main/assets/logo-dark.webp">
+    <img src="https://raw.githubusercontent.com/amupouya/papilio-search/main/assets/logo-light.webp" width="540" alt="Papilio Search">
   </picture>
   <h1>Papilio Search</h1>
   <p>ابزارهای جست‌وجوی async و تایپ‌دار برای برنامه‌های ماژولار پایتون</p>
   <p>بر پایهٔ <a href="https://www.elastic.co/elasticsearch">Elasticsearch</a> و <a href="https://typesense.org/">Typesense</a> با تزریق اختیاری <a href="https://dishka.readthedocs.io/">Dishka</a></p>
   <p>
-    <a href="CHANGELOG.md#010dev1"><img alt="نسخهٔ توسعهٔ 0.1.0.dev1" src="https://img.shields.io/badge/version-0.1.0.dev1-3455C3"></a>
-    <a href="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml"><img alt="وضعیت CI روی main" src="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push"></a>
-    <a href="docs/README.md"><img alt="پایتون ۳.۱۱ تا ۳.۱۴" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776AB?logo=python&amp;logoColor=white"></a>
-    <a href="LICENSE"><img alt="مجوز MIT" src="https://img.shields.io/badge/license-MIT-7C3AED"></a>
+    <a href="https://github.com/amupouya/papilio-search/blob/main/CHANGELOG.md#010"><img alt="نسخهٔ 0.1.0" src="https://img.shields.io/badge/version-0.1.0-3455C3"></a>
+    <a href="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml"><img alt="وضعیت CI روی main" src="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml/badge.svg?event=push"></a>
+    <a href="https://pypi.org/project/papilio-search/"><img alt="پایتون ۳.۱۱ تا ۳.۱۴" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776AB?logo=python&amp;logoColor=white"></a>
+    <a href="https://github.com/amupouya/papilio-search/blob/main/LICENSE"><img alt="مجوز MIT" src="https://img.shields.io/badge/license-MIT-7C3AED"></a>
   </p>
   <p>
-    <a href="docs/README.md">مستندات</a> ·
-    <a href="CHANGELOG.md">تغییرات</a> ·
-    <a href="CONTRIBUTING.md">مشارکت</a> ·
-    <a href="README.md">English</a>
+    <a href="https://github.com/amupouya/papilio-search/blob/main/docs/README.md">مستندات</a> ·
+    <a href="https://github.com/amupouya/papilio-search/blob/main/CHANGELOG.md">تغییرات</a> ·
+    <a href="https://github.com/amupouya/papilio-search/releases">نسخه‌ها</a> ·
+    <a href="https://github.com/amupouya/papilio-search/blob/main/README.md">English</a>
   </p>
 </div>
 
@@ -27,16 +27,16 @@
 
 | موتور | کاربرد |
 | --- | --- |
-| [**Elasticsearch**](docs/elasticsearch.md) | جست‌وجوی متن و بردار را با فیلتر و aggregation ترکیب کنید. سندها را گروهی ثبت کنید، نتایج را با PIT پیمایش کنید و mapping را با alias تغییر دهید. |
-| [**Typesense**](docs/typesense.md) | جست‌وجوی محصول با تکمیل خودکار، فیلتر و facet بسازید. schema را تایپ‌دار تعریف کنید و نتیجهٔ ثبت هر سند را جدا دریافت کنید. |
-| **Dishka** | Engine هر موتور را در scope برنامه تزریق و repositoryهای تایپ‌دار را در provider ثبت کنید. [Elasticsearch](docs/elasticsearch.md#dishka) · [Typesense](docs/typesense.md#dishka) |
+| [**Elasticsearch**](https://github.com/amupouya/papilio-search/blob/main/docs/elasticsearch.md) | جست‌وجوی متن و بردار را با فیلتر و aggregation ترکیب کنید. سندها را گروهی ثبت کنید، نتایج را با PIT پیمایش کنید و mapping را با alias تغییر دهید. |
+| [**Typesense**](https://github.com/amupouya/papilio-search/blob/main/docs/typesense.md) | جست‌وجوی محصول با تکمیل خودکار، فیلتر و facet بسازید. schema را تایپ‌دار تعریف کنید و نتیجهٔ ثبت هر سند را جدا دریافت کنید. |
+| **Dishka** | Engine هر موتور را در scope برنامه تزریق و repositoryهای تایپ‌دار را در provider ثبت کنید. [Elasticsearch](https://github.com/amupouya/papilio-search/blob/main/docs/elasticsearch.md#dishka) · [Typesense](https://github.com/amupouya/papilio-search/blob/main/docs/typesense.md#dishka) |
 
 ## اولین جست‌وجو با Elasticsearch
 
-افزونهٔ Elasticsearch را از checkout پروژه در محیط پایتون ۳.۱۱ تا ۳.۱۴ نصب کنید.
+افزونهٔ Elasticsearch را از PyPI در محیط پایتون ۳.۱۱ تا ۳.۱۴ نصب کنید.
 
 ```bash
-python -m pip install '.[elasticsearch]'
+python -m pip install 'papilio-search[elasticsearch]'
 ```
 
 برای یک آزمایش محلی، Elasticsearch 9.5.7 را اجرا کنید و منتظر بمانید تا
@@ -103,14 +103,14 @@ $ python es_catalog.py
 کیبورد مکانیکی 100
 ```
 
-[کوئری‌های ترکیبی، نوشتن گروهی و مهاجرت mapping](docs/elasticsearch.md)
+[کوئری‌های ترکیبی، نوشتن گروهی و مهاجرت mapping](https://github.com/amupouya/papilio-search/blob/main/docs/elasticsearch.md)
 
 ## اولین کاتالوگ با Typesense
 
-افزونهٔ Typesense را از checkout پروژه نصب کنید.
+افزونهٔ Typesense را از PyPI نصب کنید.
 
 ```bash
-python -m pip install '.[typesense]'
+python -m pip install 'papilio-search[typesense]'
 ```
 
 یک سرور آزمایشی Typesense 30.2 بالا بیاورید. برای استفاده از سرور موجود
@@ -176,7 +176,7 @@ $ python typesense_catalog.py
 کیبورد مکانیکی 100
 ```
 
-[تعریف collection، ثبت گروهی و جابه‌جایی alias](docs/typesense.md)
+[تعریف collection، ثبت گروهی و جابه‌جایی alias](https://github.com/amupouya/papilio-search/blob/main/docs/typesense.md)
 
 کانتینرهای نمونه‌ای را که بالا آوردید، بعد از آزمایش ببندید.
 
@@ -189,12 +189,15 @@ docker stop papilio-search-typesense
 
 | پروژه | کاربرد |
 | --- | --- |
-| [Papilio DB](https://github.com/amupouya/papilio-db) | دیتابیس رابطه‌ای، ریپوهای تایپ‌دار و مهاجرت schema. |
-| [Papilio Tasks](https://github.com/amupouya/papilio-tasks) | کارهای پس‌زمینه، زمان‌بندی و رویدادها. |
-| [Papilio Tools](https://github.com/amupouya/papilio-tools) | کشف خودکار، خواندن و نوشتن فایل‌های تایپ‌دار، تنظیمات، کش و ابزارهای زبان. |
+| [Papilio API](https://github.com/amupouya/papilio-api/blob/main/README.fa.md) | ساخت HTTP API با FastAPI و Litestar. |
+| [Papilio DB](https://github.com/amupouya/papilio-db/blob/main/README.fa.md) | دیتابیس رابطه‌ای، ریپوهای تایپ‌دار و مهاجرت schema. |
+| [Papilio Tasks](https://github.com/amupouya/papilio-tasks/blob/main/README.fa.md) | کارهای پس‌زمینه، زمان‌بندی و رویدادها. |
+| [Papilio Tools](https://github.com/amupouya/papilio-tools/blob/main/README.fa.md) | کشف خودکار، خواندن و نوشتن فایل‌های تایپ‌دار، تنظیمات، کش و ابزارهای زبان. |
 
 [اعلام نسخه‌ها در تلگرام](https://t.me/papilio_framework)
 
 ## مجوز
 
-Papilio Search تحت [مجوز MIT](LICENSE) منتشر می‌شود.
+Papilio Search تحت [مجوز MIT](https://github.com/amupouya/papilio-search/blob/main/LICENSE) منتشر می‌شود.
+
+[راهنمای مشارکت](https://github.com/amupouya/papilio-search/blob/main/CONTRIBUTING.md)

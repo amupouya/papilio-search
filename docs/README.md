@@ -1,6 +1,6 @@
 # Papilio Search documentation
 
-Install Papilio Search from the checkout in a Python 3.11–3.14 environment
+Install Papilio Search from PyPI in a Python 3.11–3.14 environment
 and follow the tutorial for your engine.
 
 | Engine | Tutorial | Reference |

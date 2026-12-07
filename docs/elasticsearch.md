@@ -1,7 +1,7 @@
 # Elasticsearch
 
-Install the integration from the checkout with
-`python -m pip install '.[elasticsearch]'`. The example works with
+Install the integration with
+`python -m pip install 'papilio-search[elasticsearch]'`. The example works with
 Elasticsearch 9.5.
 
 ## Declare a document and repository
@@ -217,7 +217,7 @@ write target with one native alias update.
 ## Dishka
 
 Install the optional integration with
-`python -m pip install '.[elasticsearch-dishka]'`. The provider manages the
+`python -m pip install 'papilio-search[elasticsearch-dishka]'`. The provider manages the
 engine at application scope. A service can receive its repository as an
 ordinary constructor dependency.
 
