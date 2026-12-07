@@ -2,24 +2,34 @@
 
 from elasticsearch.dsl import M, aggs, field, mapped_field, query
 
+from ._bulk import BulkItem, Patch, Upsert, Write
 from ._document import Document
 from ._engine import Engine
+from ._errors import ErrorInfo, error
 from ._patch import Assignment, set_
 from ._query import exists, match, phrase, prefix, range_, term, terms
+from ._reads import ReadItem
 from ._repo import Repo
 from ._results import Hit, Page, ShardStats, WriteResult
 
 __all__ = [
     "Assignment",
+    "BulkItem",
     "Document",
     "Engine",
+    "ErrorInfo",
     "Hit",
     "M",
     "Page",
+    "Patch",
+    "ReadItem",
     "Repo",
     "ShardStats",
+    "Upsert",
+    "Write",
     "WriteResult",
     "aggs",
+    "error",
     "exists",
     "field",
     "mapped_field",

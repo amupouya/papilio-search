@@ -1,5 +1,5 @@
-from collections.abc import Sequence
-from typing import Generic, Literal, TypeVar, cast, get_args, get_origin
+from collections.abc import AsyncIterator, Sequence
+from typing import Generic, TypeVar, cast, get_args, get_origin
 
 from elasticsearch import NotFoundError
 from elasticsearch.dsl import AsyncSearch
@@ -7,13 +7,34 @@ from elasticsearch.dsl.document_base import InstrumentedField
 from elasticsearch.dsl.query import Query
 from typing_extensions import get_original_bases
 
+from ._bulk import (
+    BulkItem,
+    Items,
+    Patch,
+    Refresh,
+    Upsert,
+    Write,
+    bulk,
+    delete_action,
+    map_actions,
+    patch_action,
+    patch_actions,
+    upsert_action,
+    write_action,
+)
 from ._document import Document
 from ._engine import Engine
-from ._patch import Assignment
-from ._results import Page, WritePayload, WriteResult, page_from_response, write_result
+from ._patch import Assignment, patch_values, validate_revision
+from ._reads import ReadItem, read_many
+from ._results import (
+    Page,
+    WritePayload,
+    WriteResult,
+    page_from_response,
+    write_result,
+)
 
 T = TypeVar("T", bound=Document)
-Refresh = bool | Literal["true", "false", "wait_for"]
 Sort = str | InstrumentedField | dict[str, dict[str, str]]
 
 
@@ -54,6 +75,13 @@ class Repo(Generic[T]):
                     raise
         return self.model.from_es(response)
 
+    async def get_by_ids(
+        self, ids: Sequence[str], /, *, routing: str | None = None
+    ) -> tuple[ReadItem[T], ...]:
+        """Return one outcome for every requested ID, in input order."""
+        items = await read_many(self._client, self.model, self._index, ids, routing)
+        return items
+
     async def create(
         self,
         id: str,
@@ -81,14 +109,19 @@ class Repo(Generic[T]):
         *,
         routing: str | None = None,
         refresh: Refresh = False,
+        if_seq_no: int | None = None,
+        if_primary_term: int | None = None,
     ) -> WriteResult:
         """Write a complete document at the supplied ID."""
+        validate_revision(if_seq_no, if_primary_term)
         response = await self._client.index(
             index=self._index,
             id=id,
             document=document.to_dict(skip_empty=False),
             routing=routing,
             refresh=refresh,
+            if_seq_no=if_seq_no,
+            if_primary_term=if_primary_term,
         )
         return write_result(response.body)
 
@@ -99,14 +132,42 @@ class Repo(Generic[T]):
         *changes: Assignment,
         routing: str | None = None,
         refresh: Refresh = False,
+        if_seq_no: int | None = None,
+        if_primary_term: int | None = None,
     ) -> WriteResult:
         """Apply the supplied assignments in a single partial update."""
-        if not changes:
-            raise ValueError("A partial update requires at least one assignment.")
-
-        payload = {change.field: change.value for change in changes}
+        validate_revision(if_seq_no, if_primary_term)
+        payload = patch_values(changes)
         response = await self._client.update(
-            index=self._index, id=id, doc=payload, routing=routing, refresh=refresh
+            index=self._index,
+            id=id,
+            doc=payload,
+            routing=routing,
+            refresh=refresh,
+            if_seq_no=if_seq_no,
+            if_primary_term=if_primary_term,
+        )
+        return write_result(response.body)
+
+    async def upsert_by_id(
+        self,
+        id: str,
+        document: T,
+        /,
+        *changes: Assignment,
+        routing: str | None = None,
+        refresh: Refresh = False,
+    ) -> WriteResult:
+        """Insert the document if absent, or apply the changes if present."""
+        values = patch_values(changes)
+        insert = document.to_dict(skip_empty=False)
+        response = await self._client.update(
+            index=self._index,
+            id=id,
+            doc=values,
+            upsert=insert,
+            routing=routing,
+            refresh=refresh,
         )
         return write_result(response.body)
 
@@ -117,11 +178,19 @@ class Repo(Generic[T]):
         *,
         routing: str | None = None,
         refresh: Refresh = False,
+        if_seq_no: int | None = None,
+        if_primary_term: int | None = None,
     ) -> WriteResult:
         """Delete a document and report Elasticsearch's outcome."""
+        validate_revision(if_seq_no, if_primary_term)
         try:
             response = await self._client.delete(
-                index=self._index, id=id, routing=routing, refresh=refresh
+                index=self._index,
+                id=id,
+                routing=routing,
+                refresh=refresh,
+                if_seq_no=if_seq_no,
+                if_primary_term=if_primary_term,
             )
         except NotFoundError as error:
             match error.body:
@@ -130,6 +199,86 @@ class Repo(Generic[T]):
                 case _:
                     raise
         return write_result(response.body)
+
+    def create_many(
+        self,
+        items: Items[Write[T]],
+        /,
+        *,
+        refresh: Refresh = False,
+        chunk_size: int = 500,
+    ) -> AsyncIterator[BulkItem]:
+        actions = map_actions(items, lambda item: write_action(item, "create"))
+        return bulk(
+            self._client, self._index, actions, refresh=refresh, chunk_size=chunk_size
+        )
+
+    def put_many(
+        self,
+        items: Items[Write[T]],
+        /,
+        *,
+        refresh: Refresh = False,
+        chunk_size: int = 500,
+    ) -> AsyncIterator[BulkItem]:
+        actions = map_actions(items, lambda item: write_action(item, "index"))
+        return bulk(
+            self._client, self._index, actions, refresh=refresh, chunk_size=chunk_size
+        )
+
+    def update_many(
+        self,
+        items: Items[Patch],
+        /,
+        *,
+        refresh: Refresh = False,
+        chunk_size: int = 500,
+    ) -> AsyncIterator[BulkItem]:
+        actions = map_actions(items, patch_action)
+        return bulk(
+            self._client, self._index, actions, refresh=refresh, chunk_size=chunk_size
+        )
+
+    def update_by_ids(
+        self,
+        ids: Items[str],
+        /,
+        *changes: Assignment,
+        routing: str | None = None,
+        refresh: Refresh = False,
+        chunk_size: int = 500,
+    ) -> AsyncIterator[BulkItem]:
+        actions = patch_actions(ids, changes, routing)
+        return bulk(
+            self._client, self._index, actions, refresh=refresh, chunk_size=chunk_size
+        )
+
+    def upsert_many(
+        self,
+        items: Items[Upsert[T]],
+        /,
+        *,
+        refresh: Refresh = False,
+        chunk_size: int = 500,
+    ) -> AsyncIterator[BulkItem]:
+        actions = map_actions(items, upsert_action)
+        return bulk(
+            self._client, self._index, actions, refresh=refresh, chunk_size=chunk_size
+        )
+
+    def delete_by_ids(
+        self,
+        ids: Items[str],
+        /,
+        *,
+        routing: str | None = None,
+        refresh: Refresh = False,
+        chunk_size: int = 500,
+    ) -> AsyncIterator[BulkItem]:
+        actions = map_actions(ids, lambda id: delete_action(id, routing))
+        return bulk(
+            self._client, self._index, actions, refresh=refresh, chunk_size=chunk_size
+        )
 
     def stmt(self) -> AsyncSearch[T]:
         """Build a native search request bound to this repository."""

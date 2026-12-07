@@ -59,6 +59,7 @@ makes the write visible to the following search.
 | `create` | Writes a new ID and raises Elasticsearch's `ConflictError` on a duplicate. |
 | `put` | Writes the full document at the supplied ID. |
 | `update_by_id` | Applies explicit assignments to top-level fields while preserving omitted fields and explicit `None`. |
+| `upsert_by_id` | Uses the supplied document for a new ID and the supplied assignments for an existing ID. |
 | `delete_by_id` | Returns the outcome, including `not_found` if the index exists and the ID is absent. |
 
 `WriteResult` includes the native outcome, ID, index, version, sequence
@@ -78,6 +79,40 @@ for hit in page.hits:
     print(hit.index, hit.id, hit.sort)
 print(page.took_ms, page.shards)
 ```
+
+### Batch reads and writes
+
+`get_by_ids()` performs one native multi-get. It returns one `ReadItem`
+for every position, including repeated and missing IDs. A missing document
+has `document=None` and `error=None`. An item failure has an `ErrorInfo`.
+
+```python
+items = await products.get_by_ids(["p-1", "missing", "p-1"])
+
+async for item in products.create_many(
+    [es.Write("p-2", Product(title="کیبورد")), es.Write("p-3", Product(title="موس"))],
+    refresh="wait_for",
+):
+    print(item.id, item.status, item.result, item.error)
+```
+
+`create_many`, `put_many`, `update_many`, `update_by_ids`, `upsert_many`, and
+`delete_by_ids` accept a synchronous or asynchronous iterable and yield one
+`BulkItem` per action in input order. The native helper sends bounded chunks. Consume the async
+iterator to run the operation and receive each outcome. Writes that have
+already succeeded are retained if later items fail or consumption stops.
+Whole-request and transport failures raise native exceptions. The helper
+uses the native client's transport retry policy and leaves per-item retries
+disabled. A missing delete has a `WriteResult` of `not_found` and no item
+error even when its HTTP status is `404`.
+
+Use `es.Patch(id, (es.set_(Product.active, False),))` for a per-document
+patch, or pass assignments directly to `update_by_ids(ids, *changes)` for
+the same patch on several IDs. `es.Upsert(id, document, changes)` separates
+insert values from partial updates. Single `put`, `update_by_id`, and
+`delete_by_id` accept `if_seq_no` and `if_primary_term` together for
+optimistic concurrency. `es.error(exc)` exposes the structured details of
+a native Elasticsearch exception.
 
 ## Build a full search request
 
