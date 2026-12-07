@@ -1,7 +1,9 @@
 from collections.abc import Sequence
 from datetime import date
-from typing import TypedDict, Unpack
+from typing import TypedDict, TypeVar, Unpack, cast
 
+from elasticsearch import AsyncElasticsearch
+from elasticsearch.dsl import AsyncSearch
 from elasticsearch.dsl.document_base import InstrumentedField
 from elasticsearch.dsl.query import (
     Exists,
@@ -14,9 +16,23 @@ from elasticsearch.dsl.query import (
 )
 from elasticsearch.dsl.wrappers import Range as Bounds
 
+from ._document import Document
+
+T = TypeVar("T", bound=Document)
 FieldRef = str | InstrumentedField
 TermValue = str | int | float | bool
 Bound = int | float | str | date
+
+
+def bound_search(
+    client: AsyncElasticsearch, model: type[T], index: str
+) -> AsyncSearch[T]:
+    # The DSL looks up hits without an ES type under None. Bind the model there
+    # because a hit reached through an alias carries the concrete index name.
+    doc_types = cast(dict[str, type | str], {None: model})
+    statement = AsyncSearch[T](using=client, index=index, doc_type=doc_types)
+    statement = statement.doc_type(model)
+    return statement.source(exclude_vectors=False)
 
 
 class RangeBounds(TypedDict, total=False):

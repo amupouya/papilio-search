@@ -1,4 +1,5 @@
 from collections.abc import AsyncIterator, Sequence
+from contextlib import AbstractAsyncContextManager
 from typing import Generic, TypeVar, cast, get_args, get_origin
 
 from elasticsearch import NotFoundError
@@ -22,11 +23,15 @@ from ._bulk import (
     upsert_action,
     write_action,
 )
+from ._by_query import ByQueryResult, Conflicts, by_query
 from ._document import Document
 from ._engine import Engine
 from ._patch import Assignment, patch_values, validate_revision
+from ._pit import iterate
+from ._query import bound_search
 from ._reads import ReadItem, read_many
 from ._results import (
+    Hit,
     Page,
     WritePayload,
     WriteResult,
@@ -282,7 +287,88 @@ class Repo(Generic[T]):
 
     def stmt(self) -> AsyncSearch[T]:
         """Build a native search request bound to this repository."""
-        return self.model.search(using=self._client, index=self._index)
+        return bound_search(self._client, self.model, self._index)
+
+    def iterate(
+        self,
+        statement: AsyncSearch[T] | None = None,
+        /,
+        *,
+        size: int = 500,
+        keep_alive: str = "1m",
+        routing: str | None = None,
+    ) -> AbstractAsyncContextManager[AsyncIterator[Hit[T]]]:
+        """Iterate over a snapshot and close it on context exit."""
+        request = self.stmt() if statement is None else statement
+        return iterate(
+            self._client,
+            self._index,
+            request,
+            size=size,
+            keep_alive=keep_alive,
+            routing=routing,
+        )
+
+    async def count(
+        self, query: Query | None = None, /, *, routing: str | None = None
+    ) -> int:
+        """Count documents matching the query."""
+        clause = None if query is None else query.to_dict()
+        response = await self._client.count(
+            index=self._index, query=clause, routing=routing
+        )
+        if response["_shards"]["failed"]:
+            raise RuntimeError("The count request returned incomplete results.")
+        return cast(int, response["count"])
+
+    async def update_by_query(
+        self,
+        query: Query,
+        /,
+        *changes: Assignment,
+        conflicts: Conflicts = "abort",
+        refresh: bool = False,
+        routing: str | None = None,
+        max_docs: int | None = None,
+    ) -> ByQueryResult:
+        """Set top-level fields on the documents matched by the query."""
+        values = patch_values(changes)
+        request = self._client.update_by_query(
+            index=self._index,
+            query=query.to_dict(),
+            conflicts=conflicts,
+            refresh=refresh,
+            routing=routing,
+            max_docs=max_docs,
+            script={
+                "source": "ctx._source.putAll(params.values)",
+                "params": {"values": values},
+            },
+        )
+        result = await by_query(request)
+        return result
+
+    async def delete_by_query(
+        self,
+        query: Query,
+        /,
+        *,
+        conflicts: Conflicts = "abort",
+        refresh: bool = False,
+        routing: str | None = None,
+        max_docs: int | None = None,
+    ) -> ByQueryResult:
+        """Delete documents matched by the query and report the outcomes."""
+        request = self._client.delete_by_query(
+            index=self._index,
+            query=query.to_dict(),
+            conflicts=conflicts,
+            refresh=refresh,
+            routing=routing,
+            max_docs=max_docs,
+        )
+        result = await by_query(request)
+        return result
 
     async def search(
         self,

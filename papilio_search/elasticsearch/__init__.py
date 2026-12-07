@@ -3,6 +3,7 @@
 from elasticsearch.dsl import M, aggs, field, mapped_field, query
 
 from ._bulk import BulkItem, Patch, Upsert, Write
+from ._by_query import ByQueryResult
 from ._document import Document
 from ._engine import Engine
 from ._errors import ErrorInfo, error
@@ -15,6 +16,7 @@ from ._results import Hit, Page, ShardStats, WriteResult
 __all__ = [
     "Assignment",
     "BulkItem",
+    "ByQueryResult",
     "Document",
     "Engine",
     "ErrorInfo",

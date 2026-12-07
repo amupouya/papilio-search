@@ -13,3 +13,5 @@
   and hit sort values in typed Elasticsearch results.
 - Add typed multi-get, streaming bulk writes, upserts, optimistic
   concurrency, and structured Elasticsearch errors.
+- Keep search hits typed through aliases and provide managed PIT traversal,
+  counts, and by-query writes.

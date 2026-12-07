@@ -157,6 +157,27 @@ Use field names in `MultiMatch.fields`. With Elasticsearch Python client
 the name from a model field. Native statements also support nested queries,
 custom scoring, vector search, suggestions, and point-in-time traversal.
 
+### Count, traverse, or change matching documents
+
+`count(query)` returns the count for a native query. Use `iterate()` to
+consume typed hits across a point-in-time snapshot. The context owns and
+closes the PIT, including on early exit, cancellation, or error.
+
+```python
+clause = es.match(Product.title, "کیبورد")
+stmt = products.stmt().query(clause)
+async with products.iterate(stmt, size=500) as hits:
+    async for hit in hits:
+        print(hit.index, hit.document.title)
+```
+
+`update_by_query(query, *changes)` sets the supplied top-level fields and
+`delete_by_query(query)` deletes the matching documents. Both require an
+explicit query and return `ByQueryResult` with counts, conflicts, and item
+failures, including when Elasticsearch aborts after processing some items.
+Use the native client for scripted updates with custom behavior and for
+submitting work as an Elasticsearch task.
+
 ## Dishka
 
 Install the optional integration with
