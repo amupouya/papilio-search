@@ -47,7 +47,7 @@ async def iterate(
             response = await batch.execute()
             pit_id = cast(str, response.to_dict().get("pit_id", pit_id))
             page = page_from_response(response)
-            if page.timed_out or page.failed_shards:
+            if page.timed_out or page.failed_shards or page.terminated_early:
                 raise RuntimeError("The PIT search returned incomplete results.")
             if not page.hits:
                 return

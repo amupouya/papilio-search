@@ -137,6 +137,11 @@ def test_mapping_plan_reindex_alias_and_pit() -> None:
                 assert {hit.id for hit in collected} == {"x", "y", "z"}
                 assert len(collected) == 3
 
+                truncated = products.stmt().sort(Product.price).extra(terminate_after=1)
+                with pytest.raises(RuntimeError, match="incomplete results"):
+                    async with products.iterate(truncated, size=2) as hits:
+                        await anext(hits)
+
                 with pytest.raises(Interrupted):
                     async with products.iterate(size=1) as hits:
                         await anext(hits)
