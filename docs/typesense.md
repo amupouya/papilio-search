@@ -74,8 +74,21 @@ operations remain available through `engine.native` and `products.native`.
 
 `create` and `upsert` take a typed document and return the stored document.
 `get_by_id`, `update_by_id`, and `delete_by_id` return document data.
-Typesense exceptions propagate, including not-found errors. A partial
-update takes only the fields to change.
+A partial update takes only the fields to change.
+
+Catch the official SDK exceptions from
+`papilio_search.typesense.exceptions`. HTTP errors keep the SDK's exception
+class, status code, and server message. Network errors from the HTTP client
+still propagate unchanged.
+
+```python
+from papilio_search.typesense.exceptions import ObjectNotFound
+
+try:
+    product = await products.get_by_id("p1")
+except ObjectNotFound:
+    product = None
+```
 
 Use URL-safe document IDs such as `p-42`. If you omit the ID, Typesense
 provides one. [Document IDs](https://typesense.org/docs/30.2/api/documents.html#index-documents)

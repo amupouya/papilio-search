@@ -3,7 +3,7 @@
 from typesense.configuration import ConfigDict
 from typesense.types.document import SearchParameters
 
-from . import collections
+from . import collections, exceptions
 from ._document import Document
 from ._engine import Engine
 from ._fields import (
@@ -69,4 +69,5 @@ __all__ = [
     "Text",
     "TextArray",
     "collections",
+    "exceptions",
 ]

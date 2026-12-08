@@ -9,9 +9,12 @@ import pytest
 pytest.importorskip("typesense")
 
 from httpx import AsyncClient  # noqa: E402
-from typesense.exceptions import ObjectNotFound  # noqa: E402
 
 from papilio_search import typesense as ts  # noqa: E402
+from papilio_search.typesense.exceptions import (  # noqa: E402
+    ObjectAlreadyExists,
+    ObjectNotFound,
+)
 
 
 class Product(ts.Document, closed=True):
@@ -53,6 +56,10 @@ def test_catalog_on_typesense() -> None:
                     made = assert_type(await products.create(document), Product)
                     assert made.get("id") == "p1"
                     assert made.get("locations") == document.get("locations")
+                    with pytest.raises(ObjectAlreadyExists) as conflict:
+                        await products.create(document)
+                    assert conflict.value.args[0] == 409
+                    assert "p1" in str(conflict.value)
 
                     async def incoming() -> AsyncIterator[dict[str, object]]:
                         yield {
@@ -133,8 +140,9 @@ def test_catalog_on_typesense() -> None:
                     )
                     deleted = await products.delete_by_id("p1")
                     assert deleted.get("id") == "p1"
-                    with pytest.raises(ObjectNotFound):
+                    with pytest.raises(ObjectNotFound) as missing:
                         await products.get_by_id("p1")
+                    assert missing.value.args[0] == 404
 
                     created = [
                         item
