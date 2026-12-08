@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Re-export native SDK exceptions from `papilio_search.elasticsearch.exceptions`
+  and `papilio_search.typesense.exceptions` without changing their behavior.
+
 ## 0.1.1
 
 - Expose native Elasticsearch client options through the async engine and Dishka provider.
