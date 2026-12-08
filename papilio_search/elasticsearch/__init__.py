@@ -2,7 +2,7 @@
 
 from elasticsearch.dsl import M, aggs, field, mapped_field, query
 
-from . import indices
+from . import exceptions, indices
 from ._bulk import BulkItem, Patch, Upsert, Write
 from ._by_query import ByQueryResult
 from ._document import Document
@@ -35,6 +35,7 @@ __all__ = [
     "WriteResult",
     "aggs",
     "error",
+    "exceptions",
     "exists",
     "field",
     "indices",

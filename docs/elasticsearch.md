@@ -84,6 +84,25 @@ for hit in page.hits:
 print(page.took_ms, page.shards)
 ```
 
+### Handle request errors
+
+Catch native Elasticsearch exceptions from
+`papilio_search.elasticsearch.exceptions`. These are the SDK's original
+classes, so repository and direct client calls use the same exception
+types and preserve the original response.
+
+```python
+from papilio_search.elasticsearch.exceptions import ConflictError
+
+try:
+    await products.create("p-42", Product(title="کیبورد"))
+except ConflictError as exc:
+    print(exc.status_code, exc.body)
+```
+
+`ApiError` exposes the HTTP status, response body, and metadata. Failures
+without an API response use the separate `TransportError` hierarchy.
+
 ### Batch reads and writes
 
 `get_by_ids()` performs one native multi-get. It returns one `ReadItem`

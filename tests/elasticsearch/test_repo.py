@@ -7,9 +7,8 @@ import pytest
 
 pytest.importorskip("elasticsearch")
 
-from elasticsearch import ConflictError, NotFoundError  # noqa: E402
-
 from papilio_search import elasticsearch as es  # noqa: E402
+from papilio_search.elasticsearch.exceptions import ConflictError, NotFoundError  # noqa: E402
 
 
 class Product(es.Document):
@@ -43,8 +42,13 @@ def test_single_document_operations_and_typed_search() -> None:
                 assert (created.id, created.result) == ("p-42", "created")
                 assert (created.version, created.forced_refresh) == (1, True)
                 assert created.shards == es.ShardStats(total=1, successful=1, failed=0)
-                with pytest.raises(ConflictError):
+                with pytest.raises(ConflictError) as conflict:
                     await products.create("p-42", document)
+                assert conflict.value.status_code == 409
+                assert (
+                    conflict.value.body["error"]["type"]
+                    == "version_conflict_engine_exception"
+                )
 
                 page = assert_type(
                     await products.search(
