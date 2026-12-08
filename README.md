@@ -7,7 +7,7 @@
   <p>Typed async search for modular Python applications.</p>
   <p>Powered by <a href="https://www.elastic.co/elasticsearch">Elasticsearch</a> and <a href="https://typesense.org/">Typesense</a>, with optional <a href="https://dishka.readthedocs.io/">Dishka</a> integration.</p>
   <p>
-    <a href="https://github.com/amupouya/papilio-search/blob/main/CHANGELOG.md#010"><img alt="Repository version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-3455C3"></a>
+    <a href="https://github.com/amupouya/papilio-search/blob/main/CHANGELOG.md#011"><img alt="Repository version 0.1.1" src="https://img.shields.io/badge/version-0.1.1-3455C3"></a>
     <a href="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml"><img alt="CI status on main" src="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml/badge.svg?event=push"></a>
     <a href="https://pypi.org/project/papilio-search/"><img alt="Python 3.11–3.14" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776AB?logo=python&amp;logoColor=white"></a>
     <a href="https://github.com/amupouya/papilio-search/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7C3AED"></a>

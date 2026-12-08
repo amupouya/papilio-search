@@ -7,7 +7,7 @@
   <p>ابزارهای جست‌وجوی async و تایپ‌دار برای برنامه‌های ماژولار پایتون</p>
   <p>بر پایهٔ <a href="https://www.elastic.co/elasticsearch">Elasticsearch</a> و <a href="https://typesense.org/">Typesense</a> با تزریق اختیاری <a href="https://dishka.readthedocs.io/">Dishka</a></p>
   <p>
-    <a href="https://github.com/amupouya/papilio-search/blob/main/CHANGELOG.md#010"><img alt="نسخهٔ 0.1.0" src="https://img.shields.io/badge/version-0.1.0-3455C3"></a>
+    <a href="https://github.com/amupouya/papilio-search/blob/main/CHANGELOG.md#011"><img alt="نسخهٔ 0.1.1" src="https://img.shields.io/badge/version-0.1.1-3455C3"></a>
     <a href="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml"><img alt="وضعیت CI روی main" src="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml/badge.svg?event=push"></a>
     <a href="https://pypi.org/project/papilio-search/"><img alt="پایتون ۳.۱۱ تا ۳.۱۴" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776AB?logo=python&amp;logoColor=white"></a>
     <a href="https://github.com/amupouya/papilio-search/blob/main/LICENSE"><img alt="مجوز MIT" src="https://img.shields.io/badge/license-MIT-7C3AED"></a>

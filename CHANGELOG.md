@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Expose native Elasticsearch client options through the async engine and Dishka provider.
+
 ## 0.1.0
 
 The first public release of Papilio Search brings async, typed search to modular Python applications.
