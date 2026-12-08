@@ -27,6 +27,10 @@ and index are bound once. A URL opens an owned async client. Pass an existing
 client to borrow it. Use `engine.native` for direct native operations such as
 index deployment, aggregations, and engine-specific queries.
 
+Options such as `request_timeout` and `max_retries` keep their native names
+and types. For example, use `es.Engine(url, request_timeout=5.0, max_retries=2)`.
+Use `es.ClientOptions` to type a dictionary shared with the Dishka provider.
+
 The following example initializes the mapping on a disposable index through
 the [native DSL](https://www.elastic.co/docs/reference/elasticsearch/clients/python/dsl_how_to_guides).
 In a deployed application, provision the index before serving requests.

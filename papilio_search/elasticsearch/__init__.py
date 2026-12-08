@@ -8,6 +8,7 @@ from ._by_query import ByQueryResult
 from ._document import Document
 from ._engine import Engine
 from ._errors import ErrorInfo, error
+from ._options import ClientOptions
 from ._patch import Assignment, set_
 from ._query import exists, match, phrase, prefix, range_, term, terms
 from ._reads import ReadItem
@@ -18,6 +19,7 @@ __all__ = [
     "Assignment",
     "BulkItem",
     "ByQueryResult",
+    "ClientOptions",
     "Document",
     "Engine",
     "ErrorInfo",

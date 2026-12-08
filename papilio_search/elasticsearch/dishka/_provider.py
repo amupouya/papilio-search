@@ -1,10 +1,11 @@
 from collections.abc import AsyncIterator
-from typing import Any
+from typing import Unpack
 
 from dishka import Provider, Scope
 from elasticsearch import AsyncElasticsearch
 
 from .._engine import Engine
+from .._options import ClientOptions
 
 
 class EngineProvider(Provider):
@@ -16,7 +17,7 @@ class EngineProvider(Provider):
         /,
         *,
         component: str | None = None,
-        **client_options: Any,
+        **client_options: Unpack[ClientOptions],
     ) -> None:
         super().__init__(scope=Scope.APP, component=component)
         self._source = source
