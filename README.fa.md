@@ -187,17 +187,6 @@ docker stop papilio-search-es
 docker stop papilio-search-typesense
 ```
 
-## خانوادهٔ Papilio
-
-| پروژه | کاربرد |
-| --- | --- |
-| [Papilio API](https://github.com/amupouya/papilio-api/blob/main/README.fa.md) | ساخت HTTP API با FastAPI و Litestar. |
-| [Papilio DB](https://github.com/amupouya/papilio-db/blob/main/README.fa.md) | دیتابیس رابطه‌ای، ریپوهای تایپ‌دار و مهاجرت schema. |
-| [Papilio Tasks](https://github.com/amupouya/papilio-tasks/blob/main/README.fa.md) | کارهای پس‌زمینه، زمان‌بندی و رویدادها. |
-| [Papilio Tools](https://github.com/amupouya/papilio-tools/blob/main/README.fa.md) | کشف خودکار، خواندن و نوشتن فایل‌های تایپ‌دار، تنظیمات، کش و ابزارهای زبان. |
-
-[اعلام نسخه‌ها در تلگرام](https://t.me/papilio_framework)
-
 ## مجوز
 
 Papilio Search تحت [مجوز MIT](https://github.com/amupouya/papilio-search/blob/main/LICENSE) منتشر می‌شود.

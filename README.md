@@ -188,17 +188,6 @@ docker stop papilio-search-es
 docker stop papilio-search-typesense
 ```
 
-## Papilio ecosystem
-
-| Project | Use it for |
-| --- | --- |
-| [Papilio API](https://github.com/amupouya/papilio-api) | Typed HTTP APIs with FastAPI and Litestar. |
-| [Papilio DB](https://github.com/amupouya/papilio-db) | Relational databases, typed repositories and schema migrations. |
-| [Papilio Tasks](https://github.com/amupouya/papilio-tasks) | Background jobs, scheduled work and events. |
-| [Papilio Tools](https://github.com/amupouya/papilio-tools) | Discovery, typed file I/O, settings, caching and locale tools. |
-
-[Release announcements on Telegram](https://t.me/papilio_framework)
-
 ## License
 
 Papilio Search is distributed under the [MIT license](https://github.com/amupouya/papilio-search/blob/main/LICENSE).
