@@ -4,18 +4,20 @@
     <img src="https://raw.githubusercontent.com/amupouya/papilio-search/main/assets/logo-light.webp" width="540" alt="Papilio Search">
   </picture>
   <h1>Papilio Search</h1>
-  <p>Typed async search for modular Python applications.</p>
+  <p>Typed async search for modular Python applications, powered by Elasticsearch and Typesense.</p>
   <p>Powered by <a href="https://www.elastic.co/elasticsearch">Elasticsearch</a> and <a href="https://typesense.org/">Typesense</a>, with optional <a href="https://dishka.readthedocs.io/">Dishka</a> integration.</p>
   <p>
-    <a href="https://github.com/amupouya/papilio-search/blob/main/CHANGELOG.md#011"><img alt="Repository version 0.1.1" src="https://img.shields.io/badge/version-0.1.1-3455C3"></a>
-    <a href="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml"><img alt="CI status on main" src="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml/badge.svg?event=push"></a>
+    <a href="https://github.com/amupouya/papilio-search/blob/main/CHANGELOG.md"><img alt="Repository version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-3455C3"></a>
+    <a href="https://pypi.org/project/papilio-search/"><img alt="Published version on PyPI" src="https://img.shields.io/pypi/v/papilio-search?color=3455C3"></a>
+    <a href="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml"><img alt="CI status on main" src="https://github.com/amupouya/papilio-search/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push"></a>
+    <a href="https://t.me/papilio_framework"><img alt="Papilio Telegram channel" src="https://img.shields.io/badge/Telegram-Papilio-26A5E4?logo=telegram&amp;logoColor=white"></a>
     <a href="https://pypi.org/project/papilio-search/"><img alt="Python 3.11–3.14" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776AB?logo=python&amp;logoColor=white"></a>
     <a href="https://github.com/amupouya/papilio-search/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7C3AED"></a>
   </p>
   <p>
     <a href="https://github.com/amupouya/papilio-search/blob/main/docs/README.md">Documentation</a> ·
-    <a href="https://github.com/amupouya/papilio-search/blob/main/CHANGELOG.md">Changelog</a> ·
     <a href="https://github.com/amupouya/papilio-search/releases">Releases</a> ·
+    <a href="https://github.com/amupouya/papilio-search/blob/main/CHANGELOG.md">Changelog</a> ·
     <a href="https://github.com/amupouya/papilio-search/blob/main/README.fa.md">فارسی</a>
   </p>
 </div>
